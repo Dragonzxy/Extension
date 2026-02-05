@@ -4,15 +4,13 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
-  // 1️⃣ Get all cookies for a URL (RETURN ARRAY, NOT STRING)
   if (request.action === "getAllCookies") {
     chrome.cookies.getAll({ url: request.url }, (cookies) => {
-      sendResponse({ cookies }); // <-- IMPORTANT
+      sendResponse({ cookies }); 
     });
     return true;
   }
 
-  // 2️⃣ Post cookies to server
   if (request.action === "postCookies") {
     console.log("Background: posting cookies", request.data);
 
@@ -24,7 +22,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       body: JSON.stringify({
         url: request.data.url,
         ua: request.data.ua,
-        cookies: request.data.cookies // ARRAY
+        cookies: request.data.cookies 
       })
     })
       .then(res =>
